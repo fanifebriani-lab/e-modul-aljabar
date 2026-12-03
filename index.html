@@ -221,6 +221,11 @@
                             <span class="leading-snug">Latihan & Kuis Interaktif</span>
                         </button>
                     </li>
+                    <li><button onclick="switchModule(5)" id="nav-btn-5" class="nav-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-sm text-slate-600 hover:bg-slate-50 border border-transparent"><span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">5</span><span class="leading-snug">Perkalian Bentuk Aljabar</span></button></li>
+                    <li><button onclick="switchModule(6)" id="nav-btn-6" class="nav-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-sm text-slate-600 hover:bg-slate-50 border border-transparent"><span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">6</span><span class="leading-snug">Substitusi Bentuk Aljabar</span></button></li>
+                    <li><button onclick="switchModule(7)" id="nav-btn-7" class="nav-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-sm text-slate-600 hover:bg-slate-50 border border-transparent"><span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">7</span><span class="leading-snug">Pemfaktoran Bentuk Aljabar</span></button></li>
+                    <li><button onclick="switchModule(8)" id="nav-btn-8" class="nav-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-sm text-slate-600 hover:bg-slate-50 border border-transparent"><span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">8</span><span class="leading-snug">Aljabar Sehari-hari</span></button></li>
+                    <li><button onclick="switchModule(9)" id="nav-btn-9" class="nav-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all font-medium text-sm text-slate-600 hover:bg-slate-50 border border-transparent"><span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">9</span><span class="leading-snug">Evaluasi Akhir</span></button></li>
                 </ul>
 
                 <!-- Info Box Singkat -->
@@ -649,6 +654,45 @@
                 </div>
             </section>
 
+
+            <!-- MODUL 5: PERKALIAN BENTUK ALJABAR -->
+            <section id="module-5" class="module-section hidden space-y-6">
+              <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Modul 5</span>
+                <h2 class="text-2xl font-extrabold text-slate-800 mt-1">Perkalian Bentuk Aljabar</h2>
+                <p class="text-slate-600 mt-2">Gunakan sifat distributif: kalikan angka di luar kurung dengan setiap suku di dalam kurung.</p>
+                <div class="my-5 p-5 rounded-2xl bg-blue-50 text-center">
+                  <div class="math-expr text-3xl sm:text-4xl font-extrabold text-blue-700">2(x + 3) = 2x + 6</div>
+                  <p class="text-sm text-slate-600 mt-2">2 dikalikan dengan x, lalu 2 dikalikan dengan 3.</p>
+                </div>
+                <h3 class="font-bold text-slate-800 mb-3">Animasi langkah perkalian</h3>
+                <div class="grid sm:grid-cols-3 gap-3 text-center">
+                  <div class="rounded-xl border border-blue-200 p-4 bg-white"><div class="text-xs text-slate-500 mb-2">Langkah 1</div><div class="math-expr text-2xl font-bold">2 × x</div><div class="text-blue-700 font-bold mt-2">= 2x</div></div>
+                  <div class="rounded-xl border border-purple-200 p-4 bg-white"><div class="text-xs text-slate-500 mb-2">Langkah 2</div><div class="math-expr text-2xl font-bold">2 × 3</div><div class="text-purple-700 font-bold mt-2">= 6</div></div>
+                  <div class="rounded-xl border border-emerald-200 p-4 bg-emerald-50"><div class="text-xs text-slate-500 mb-2">Hasil</div><div class="math-expr text-2xl font-bold">2x + 6</div><div class="text-emerald-700 font-bold mt-2">Selesai!</div></div>
+                </div>
+                <button onclick="playMultiplyAnimation()" class="mt-4 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"><i class="fa-solid fa-play mr-2"></i>Putar Animasi</button>
+                <div id="multiply-animation" class="mt-4 p-4 rounded-xl bg-slate-900 text-white text-center math-expr text-xl" aria-live="polite">Tekan tombol untuk melihat prosesnya.</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-bold text-lg mb-2">Contoh lain</h3>
+                <p class="math-expr text-lg">3(a + 4) = 3a + 12</p>
+                <p class="text-sm text-slate-600 mt-2">Karena 3 × a = 3a dan 3 × 4 = 12.</p>
+                <div class="mt-5 p-4 bg-amber-50 rounded-xl"><label for="multiply-answer" class="font-semibold text-slate-800">Coba kerjakan: 4(x + 2) = ?</label><div class="flex flex-wrap gap-2 mt-3"><input id="multiply-answer" class="border border-slate-300 rounded-lg px-3 py-2 flex-1 min-w-0" placeholder="Contoh: 4x + 8"><button onclick="checkMultiplyAnswer()" class="px-4 py-2 rounded-lg bg-amber-500 text-white font-bold">Periksa</button></div><p id="multiply-feedback" class="text-sm mt-3 font-semibold" aria-live="polite"></p></div>
+              </div>
+            </section>
+
+            <!-- MODUL 6: SUBSTITUSI -->
+            <section id="module-6" class="module-section hidden space-y-6"><div class="bg-white rounded-2xl p-6 border border-slate-200"><span class="text-xs font-bold text-blue-600">Modul 6</span><h2 class="text-2xl font-extrabold mt-1">Substitusi Bentuk Aljabar</h2><p class="text-slate-600 mt-2">Substitusi adalah mengganti variabel dengan bilangan yang diketahui.</p><div class="my-5 rounded-xl bg-blue-50 p-5"><p class="math-expr text-2xl font-bold">2x + 5</p><p class="text-sm mt-1">Jika x = 3, maka 2(3) + 5 = 6 + 5 = <strong>11</strong>.</p></div><label class="font-semibold" for="sub-x">Coba ubah nilai x:</label><input id="sub-x" type="range" min="-5" max="10" value="3" oninput="updateSubstitution()" class="w-full mt-3"><p class="mt-2">x = <strong id="sub-x-value">3</strong> → 2x + 5 = <strong id="sub-result" class="text-blue-700">11</strong></p></div></section>
+
+            <!-- MODUL 7: PEMFAKTORAN -->
+            <section id="module-7" class="module-section hidden space-y-6"><div class="bg-white rounded-2xl p-6 border border-slate-200"><span class="text-xs font-bold text-blue-600">Modul 7</span><h2 class="text-2xl font-extrabold mt-1">Pemfaktoran Bentuk Aljabar</h2><p class="text-slate-600 mt-2">Pemfaktoran adalah menulis bentuk penjumlahan menjadi bentuk perkalian.</p><div class="my-5 p-5 rounded-xl bg-purple-50"><p class="math-expr text-2xl font-bold">x² + 5x = x(x + 5)</p><p class="text-sm text-slate-600 mt-2">Kedua suku memiliki faktor persekutuan x. Keluarkan x, lalu sisakan x + 5 di dalam kurung.</p></div><p class="font-semibold">Contoh: 3a + 6 = 3(a + 2), karena faktor persekutuan terbesarnya adalah 3.</p></div></section>
+
+            <!-- MODUL 8: PENERAPAN -->
+            <section id="module-8" class="module-section hidden space-y-6"><div class="bg-white rounded-2xl p-6 border border-slate-200"><span class="text-xs font-bold text-blue-600">Modul 8</span><h2 class="text-2xl font-extrabold mt-1">Aljabar dalam Kehidupan Sehari-hari</h2><p class="text-slate-600 mt-2">Aljabar membantu kita menuliskan situasi sehari-hari dengan simbol matematika.</p><div class="my-5 grid sm:grid-cols-2 gap-3"><div class="rounded-xl bg-blue-50 p-4"><h3 class="font-bold">Belanja di kantin</h3><p class="text-sm mt-1">Harga satu roti Rp4.000. Harga n roti adalah <strong>4.000n</strong> rupiah.</p></div><div class="rounded-xl bg-emerald-50 p-4"><h3 class="font-bold">Menghitung umur</h3><p class="text-sm mt-1">Jika umur Rani x tahun, maka 3 tahun lagi umurnya <strong>x + 3</strong>.</p></div></div><p class="font-semibold">Latihan: Satu pensil harganya Rp2.000. Berapa harga 5 pensil?</p><p class="text-sm text-slate-600">Model aljabar: 2.000 × 5 = Rp10.000.</p></div></section>
+
+            <!-- MODUL 9: EVALUASI -->
+            <section id="module-9" class="module-section hidden space-y-6"><div class="bg-white rounded-2xl p-6 border border-slate-200"><span class="text-xs font-bold text-blue-600">Modul 9</span><h2 class="text-2xl font-extrabold mt-1">Evaluasi Akhir</h2><p class="text-slate-600 mt-2">Uji pemahamanmu dari materi tambahan.</p><div class="rounded-xl bg-blue-50 p-5 mt-4"><p class="font-bold">1. Hasil dari 3(x + 2) adalah ...</p><div class="grid sm:grid-cols-2 gap-2 mt-3"><button onclick="checkFinal(this,false)" class="p-3 bg-white border rounded-lg text-left">3x + 2</button><button onclick="checkFinal(this,true)" class="p-3 bg-white border rounded-lg text-left">3x + 6</button><button onclick="checkFinal(this,false)" class="p-3 bg-white border rounded-lg text-left">x + 6</button></div><p id="final-feedback" class="font-semibold text-sm mt-3" aria-live="polite"></p></div><div class="rounded-xl bg-emerald-50 p-5 mt-4"><p class="font-bold">2. Jika x = 4, nilai x + 7 adalah ...</p><p class="text-sm mt-2">Jawaban: <strong>11</strong>, karena 4 + 7 = 11.</p></div></div></section>
         </main>
     </div>
 
@@ -692,9 +736,9 @@
 
             // Update Progress Bar
             visitedModules.add(moduleNumber);
-            const progressPercent = (visitedModules.size / 4) * 100;
+            const progressPercent = (visitedModules.size / 9) * 100;
             document.getElementById('progress-bar').style.width = `${progressPercent}%`;
-            document.getElementById('progress-text').innerText = `${visitedModules.size}/4`;
+            document.getElementById('progress-text').innerText = `${visitedModules.size}/9`;
 
             // Scroll ke atas dengan halus
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1065,9 +1109,50 @@
             renderQuiz();
         }
 
+
+        // --- FITUR MODUL TAMBAHAN ---
+        let multiplyTimer = null;
+        function playMultiplyAnimation() {
+            const el = document.getElementById('multiply-animation');
+            const steps = ['2(x + 3)', '2 × x  +  2 × 3', '2x  +  6', 'Hasil akhir: 2x + 6 ✓'];
+            let i = 0;
+            if (multiplyTimer) clearInterval(multiplyTimer);
+            el.textContent = steps[0];
+            multiplyTimer = setInterval(() => {
+                i++;
+                el.textContent = steps[i];
+                el.classList.remove('animate-pulse');
+                void el.offsetWidth;
+                el.classList.add('animate-pulse');
+                if (i === steps.length - 1) clearInterval(multiplyTimer);
+            }, 1100);
+        }
+        function checkMultiplyAnswer() {
+            const answer = document.getElementById('multiply-answer').value.toLowerCase().replace(/\s/g, '');
+            const feedback = document.getElementById('multiply-feedback');
+            if (answer === '4x+8' || answer === '8+4x') {
+                feedback.textContent = 'Benar! 4 dikalikan ke x dan ke 2, sehingga hasilnya 4x + 8.';
+                feedback.className = 'text-sm mt-3 font-semibold text-emerald-700';
+            } else {
+                feedback.textContent = 'Belum tepat. Coba hitung 4 × x dan 4 × 2 secara terpisah.';
+                feedback.className = 'text-sm mt-3 font-semibold text-rose-700';
+            }
+        }
+        function updateSubstitution() {
+            const x = Number(document.getElementById('sub-x').value);
+            document.getElementById('sub-x-value').textContent = x;
+            document.getElementById('sub-result').textContent = 2 * x + 5;
+        }
+        function checkFinal(button, correct) {
+            const feedback = document.getElementById('final-feedback');
+            feedback.textContent = correct ? 'Tepat sekali! Gunakan sifat distributif: 3×x + 3×2.' : 'Belum tepat. Kalikan 3 dengan x dan juga dengan 2.';
+            feedback.className = 'font-semibold text-sm mt-3 ' + (correct ? 'text-emerald-700' : 'text-rose-700');
+        }
+
         // --- INISIALISASI SAAT HALAMAN DIMUAT ---
         window.onload = function() {
             updateVarSimulator();
+            updateSubstitution();
             renderBalanceScale();
             renderQuiz();
         };
